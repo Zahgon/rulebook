@@ -6,23 +6,22 @@ import com.deliveredtechnologies.rulebook.annotation.*;
 @Rule
 public class HelloWorld {
 
-  @Given("hello")
-  private String hello;
+    @Given("hello")
+    private String hello;
 
-  @Given("world")
-  private String world;
+    @Given("world")
+    private String world;
 
-  @Result
-  private String helloworld;
+    @Result
+    private String helloworld;
 
-  @When
-  public boolean when() {
-    return true;
-  }
+    @When
+    public boolean when() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Then
-  public RuleState then() {
-    helloworld = hello + " " + world;
-    return RuleState.BREAK;
-  }
+    @Then
+    public RuleState then() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

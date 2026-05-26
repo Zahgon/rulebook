@@ -7,7 +7,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeansException;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
-
 import java.util.function.Predicate;
 
 /**
@@ -19,45 +18,33 @@ import java.util.function.Predicate;
  */
 public class SpringAwareRuleBookRunner extends RuleBookRunner implements ApplicationContextAware {
 
-  private ApplicationContext _applicationContext;
+    private ApplicationContext _applicationContext;
 
-  private static Logger LOGGER = LoggerFactory.getLogger(SpringAwareRuleBookRunner.class);
+    private static Logger LOGGER = LoggerFactory.getLogger(SpringAwareRuleBookRunner.class);
 
-  public SpringAwareRuleBookRunner(String rulePackage) {
-    super(rulePackage);
-  }
-
-  public SpringAwareRuleBookRunner(Class<? extends RuleBook> ruleBookClass, String rulePackage) {
-    super(ruleBookClass, rulePackage);
-  }
-
-  public SpringAwareRuleBookRunner(String rulePackage, Predicate<String> subPkgMatch) {
-    super(rulePackage, subPkgMatch);
-  }
-
-  public SpringAwareRuleBookRunner(
-      Class<? extends RuleBook> ruleBookClass, String rulePackage, Predicate<String> subPkgMatch) {
-    super(ruleBookClass, rulePackage, subPkgMatch);
-  }
-
-  @Override
-  public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {
-    this._applicationContext = applicationContext;
-  }
-
-  @Override
-  protected Object getRuleInstance(Class<?> rule) {
-    if (_applicationContext == null) {
-      throw new IllegalStateException("Cannot instantiate RuleBookRunner because "
-              + "Spring application context is not available.");
+    public SpringAwareRuleBookRunner(String rulePackage) {
+        super(rulePackage);
     }
 
-    try {
-      // Spring bean POJO rule found
-      return _applicationContext.getBean(rule);
-    } catch (BeansException e) {
-      // POJO rule isn't a Spring bean
-      return super.getRuleInstance(rule);
+    public SpringAwareRuleBookRunner(Class<? extends RuleBook> ruleBookClass, String rulePackage) {
+        super(ruleBookClass, rulePackage);
     }
-  }
+
+    public SpringAwareRuleBookRunner(String rulePackage, Predicate<String> subPkgMatch) {
+        super(rulePackage, subPkgMatch);
+    }
+
+    public SpringAwareRuleBookRunner(Class<? extends RuleBook> ruleBookClass, String rulePackage, Predicate<String> subPkgMatch) {
+        super(ruleBookClass, rulePackage, subPkgMatch);
+    }
+
+    @Override
+    public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    protected Object getRuleInstance(Class<?> rule) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

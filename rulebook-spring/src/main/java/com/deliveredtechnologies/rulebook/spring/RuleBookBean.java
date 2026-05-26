@@ -6,7 +6,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
-
 import java.io.IOException;
 import java.io.InvalidClassException;
 
@@ -15,15 +14,16 @@ import java.io.InvalidClassException;
  */
 @Deprecated
 public class RuleBookBean extends DecisionBook {
-  private static Logger LOGGER = LoggerFactory.getLogger(DecisionBook.class);
 
-  @Override
-  protected void defineRules() {
-    //intentionally left blank
-  }
+    private static Logger LOGGER = LoggerFactory.getLogger(DecisionBook.class);
 
-  @SuppressWarnings("unchecked")
-  public void addRule(Object rule) throws InvalidClassException {
-    super.addRule(new RuleAdapter(rule));
-  }
+    @Override
+    protected void defineRules() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @SuppressWarnings("unchecked")
+    public void addRule(Object rule) throws InvalidClassException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

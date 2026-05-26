@@ -2,27 +2,25 @@ package com.example.rulebook.megabank;
 
 import com.deliveredtechnologies.rulebook.RuleState;
 import com.deliveredtechnologies.rulebook.annotation.*;
-
 import java.util.List;
-
 import static com.deliveredtechnologies.rulebook.RuleState.BREAK;
 
 @Rule(order = 2)
 public class LowCreditScoreRule {
-  @Given
-  private List<ApplicantBean> applicants;
 
-  @Result
-  private double rate;
+    @Given
+    private List<ApplicantBean> applicants;
 
-  @When
-  public boolean when() {
-    return applicants.stream().allMatch(applicant -> applicant.getCreditScore() < 600);
-  }
+    @Result
+    private double rate;
 
-  @Then
-  public RuleState then() {
-    rate *= 4;
-    return BREAK;
-  }
+    @When
+    public boolean when() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Then
+    public RuleState then() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

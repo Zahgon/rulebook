@@ -6,14 +6,8 @@ import com.deliveredtechnologies.rulebook.lang.RuleBookBuilder;
 import com.deliveredtechnologies.rulebook.model.RuleBook;
 
 public class Application {
-  public static void main(String[] args) {
-    RuleBook homeLoanRateRuleBook = RuleBookBuilder.create(HomeLoanRateRuleBook.class).withResultType(Double.class)
-      .withDefaultResult(4.5)
-      .build();
-    NameValueReferableMap facts = new FactMap();
-    facts.setValue("applicant", new ApplicantBean(650, 20000.0, true));
-    homeLoanRateRuleBook.run(facts);
 
-    homeLoanRateRuleBook.getResult().ifPresent(result -> System.out.println("Applicant qualified for the following rate: " + result));
-  }
+    public static void main(String[] args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

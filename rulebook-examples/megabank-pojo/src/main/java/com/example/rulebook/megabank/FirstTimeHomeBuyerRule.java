@@ -1,25 +1,24 @@
 package com.example.rulebook.megabank;
 
 import com.deliveredtechnologies.rulebook.annotation.*;
-
 import java.util.List;
 
 @Rule(order = 4)
 public class FirstTimeHomeBuyerRule {
-  @Given
-  List<ApplicantBean> applicants;
 
-  @Result
-  private double rate;
+    @Given
+    List<ApplicantBean> applicants;
 
-  @When
-  public boolean when() {
-    return
-      applicants.stream().anyMatch(applicant -> applicant.isFirstTimeHomeBuyer());
-  }
+    @Result
+    private double rate;
 
-  @Then
-  public void then() {
-    rate = rate - (rate * 0.20);
-  }
+    @When
+    public boolean when() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Then
+    public void then() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

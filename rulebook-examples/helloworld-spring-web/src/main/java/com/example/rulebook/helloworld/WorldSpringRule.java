@@ -7,22 +7,23 @@ import org.springframework.beans.factory.annotation.Autowired;
 @RuleBean
 @Rule(order = 2)
 public class WorldSpringRule {
-  @Autowired
-  HelloWorldComponent helloWorldComponent;
 
-  @Given("world")
-  private String world;
+    @Autowired
+    HelloWorldComponent helloWorldComponent;
 
-  @Result
-  private String result;
+    @Given("world")
+    private String world;
 
-  @When
-  public boolean when() {
-    return world != null;
-  }
+    @Result
+    private String result;
 
-  @Then
-  public void then() {
-    result = helloWorldComponent.getHelloWorld(result, world);
-  }
+    @When
+    public boolean when() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Then
+    public void then() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

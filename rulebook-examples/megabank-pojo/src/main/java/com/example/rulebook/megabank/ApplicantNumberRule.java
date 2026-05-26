@@ -5,21 +5,23 @@ import com.deliveredtechnologies.rulebook.annotation.Given;
 import com.deliveredtechnologies.rulebook.annotation.Rule;
 import com.deliveredtechnologies.rulebook.annotation.Then;
 import com.deliveredtechnologies.rulebook.annotation.When;
-
 import java.util.List;
 
-@Rule(order = 1) //order specifies the order the rule should execute in; if not specified, any order may be used
+//order specifies the order the rule should execute in; if not specified, any order may be used
+@Rule(order = 1)
 public class ApplicantNumberRule {
-  @Given
-  private List<ApplicantBean> applicants; //Annotated Lists get injected with all Facts of the declared generic type
 
-  @When
-  public boolean when() {
-    return applicants.size() > 3;
-  }
+    @Given
+    private List<ApplicantBean> //Annotated Lists get injected with all Facts of the declared generic type
+    applicants;
 
-  @Then
-  public RuleState then() {
-    return RuleState.BREAK;
-  }
+    @When
+    public boolean when() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Then
+    public RuleState then() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

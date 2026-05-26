@@ -8,9 +8,9 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class SpringConfig {
-  @Bean
-  public RuleBook ruleBook() {
-    RuleBook ruleBook = new SpringAwareRuleBookRunner("com.example.rulebook.helloworld");
-    return ruleBook;
-  }
+
+    @Bean
+    public RuleBook ruleBook() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -6,25 +6,24 @@ import com.deliveredtechnologies.rulebook.annotation.Rule;
 import com.deliveredtechnologies.rulebook.annotation.Then;
 import com.deliveredtechnologies.rulebook.annotation.When;
 import com.example.rulebook.megabank.ApplicantBean;
-
 import java.util.List;
 
 @Rule(order = 3)
 public class ExtraPointRule {
-  @Given
-  List<ApplicantBean> applicants;
 
-  @Result
-  private double rate;
+    @Given
+    List<ApplicantBean> applicants;
 
-  @When
-  public boolean when() {
-    return applicants.stream()
-        .anyMatch(applicant -> applicant.getCreditScore() < 700 && applicant.getCreditScore() >= 600);
-  }
+    @Result
+    private double rate;
 
-  @Then
-  public void then() {
-    rate += 1;
-  }
+    @When
+    public boolean when() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Then
+    public void then() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

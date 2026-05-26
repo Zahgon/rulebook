@@ -13,103 +13,68 @@ import java.util.function.Supplier;
  * and across other objects (i.e. DecisionBook and Decision objects)
  */
 public class Result<T> implements Referable<T> {
-  private Map<Long, T> _valueMap = new HashMap<>();
-  private final ReentrantReadWriteLock _lock = new ReentrantReadWriteLock();
-  private T _defaultValue = null;
-  private Supplier<T> _supplier = null;
 
-  public Result() {}
+    private Map<Long, T> _valueMap = new HashMap<>();
 
-  /**
-   * Creates an instance of Result with a default value.
-   *
-   * @param value the default value.
-   */
-  public Result(T value) {
-    _defaultValue = value;
-  }
+    private final ReentrantReadWriteLock _lock = new ReentrantReadWriteLock();
 
-  /**
-   * Creates an instance of Result with a default supplier function.
-   *
-   * @param supplier the default value.
-   */
-  public Result(Supplier<T> supplier) {
-    if (supplier != null) {
-      _supplier = supplier;
-      _defaultValue = supplier.get();
+    private T _defaultValue = null;
+
+    private Supplier<T> _supplier = null;
+
+    public Result() {
     }
-  }
 
+    /**
+     * Creates an instance of Result with a default value.
+     *
+     * @param value the default value.
+     */
+    public Result(T value) {
+        _defaultValue = value;
+    }
 
-  /**
-   * Resets the value of the Result to its default value.
-   */
-  public void reset() {
-    _lock.readLock().lock();
-    try {
-      if (_defaultValue == null) {
-        return;
-      }
-    } finally {
-      _lock.readLock().unlock();
+    /**
+     * Creates an instance of Result with a default supplier function.
+     *
+     * @param supplier the default value.
+     */
+    public Result(Supplier<T> supplier) {
+        if (supplier != null) {
+            _supplier = supplier;
+            _defaultValue = supplier.get();
+        }
     }
-    if (_supplier == null) {
-      setValue(_defaultValue);
-    } else {
-      // Create new reference
-      setValue(_supplier.get());
-    }
-  }
 
-  /**
-   * The method getValue() returns the object contained in the Result object.
-   *
-   * @return the object stored in the Result object
-   */
-  @Override
-  public T getValue() {
-    _lock.readLock().lock();
-    try {
-      long key = Thread.currentThread().getId();
-      if (_valueMap.containsKey(key)) {
-        return _valueMap.get(Thread.currentThread().getId());
-      }
-      return _defaultValue;
-    } finally {
-      _lock.readLock().unlock();
+    /**
+     * Resets the value of the Result to its default value.
+     */
+    public void reset() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  /**
-   * The method setValue() sets the object to be contained in the Result object.
-   *
-   * @param value the object to be stored in the Result object
-   */
-  @Override
-  public void setValue(T value) {
-    _lock.writeLock().lock();
-    try {
-      _valueMap.put(Thread.currentThread().getId(), value);
-    } finally {
-      _lock.writeLock().unlock();
+    /**
+     * The method getValue() returns the object contained in the Result object.
+     *
+     * @return the object stored in the Result object
+     */
+    @Override
+    public T getValue() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  @Override
-  public String toString() {
-    _lock.readLock().lock();
-    try {
-      long key = Thread.currentThread().getId();
-      if (_valueMap.containsKey(key)) {
-        return _valueMap.get(key).toString();
-      }
-      if (_defaultValue != null) {
-        return _defaultValue.toString();
-      }
-      return "";
-    } finally {
-      _lock.readLock().unlock();
+    /**
+     * The method setValue() sets the object to be contained in the Result object.
+     *
+     * @param value the object to be stored in the Result object
+     */
+    @Override
+    public void setValue(T value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
+
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

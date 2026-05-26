@@ -1,37 +1,40 @@
 package com.example.rulebook.megabank;
 
 public class ApplicantBean {
-  private int creditScore;
-  private double cashOnHand;
-  private boolean firstTimeHomeBuyer;
 
-  public ApplicantBean(int creditScore, double cashOnHand, boolean firstTimeHomeBuyer) {
-    this.creditScore = creditScore;
-    this.cashOnHand = cashOnHand;
-    this.firstTimeHomeBuyer = firstTimeHomeBuyer;
-  }
+    private int creditScore;
 
-  public int getCreditScore() {
-    return creditScore;
-  }
+    private double cashOnHand;
 
-  public void setCreditScore(int creditScore) {
-    this.creditScore = creditScore;
-  }
+    private boolean firstTimeHomeBuyer;
 
-  public double getCashOnHand() {
-    return cashOnHand;
-  }
+    public ApplicantBean(int creditScore, double cashOnHand, boolean firstTimeHomeBuyer) {
+        this.creditScore = creditScore;
+        this.cashOnHand = cashOnHand;
+        this.firstTimeHomeBuyer = firstTimeHomeBuyer;
+    }
 
-  public void setCashOnHand(double cashOnHand) {
-    this.cashOnHand = cashOnHand;
-  }
+    public int getCreditScore() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public boolean isFirstTimeHomeBuyer() {
-    return firstTimeHomeBuyer;
-  }
+    public void setCreditScore(int creditScore) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public void setFirstTimeHomeBuyer(boolean firstTimeHomeBuyer) {
-    this.firstTimeHomeBuyer = firstTimeHomeBuyer;
-  }
+    public double getCashOnHand() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setCashOnHand(double cashOnHand) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isFirstTimeHomeBuyer() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setFirstTimeHomeBuyer(boolean firstTimeHomeBuyer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

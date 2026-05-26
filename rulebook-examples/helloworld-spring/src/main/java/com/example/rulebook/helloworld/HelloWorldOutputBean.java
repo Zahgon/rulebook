@@ -8,14 +8,11 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class HelloWorldOutputBean {
-  @Autowired
-  private RuleBook ruleBook;
 
-  public void printResult() {
-    NameValueReferableMap<String> facts = new FactMap<>();
-    facts.setValue("hello", "Hello ");
-    facts.setValue("world", "World");
-    ruleBook.run(facts);
-    ruleBook.getResult().ifPresent(System.out::println); //prints Hello World
-  }
+    @Autowired
+    private RuleBook ruleBook;
+
+    public void printResult() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

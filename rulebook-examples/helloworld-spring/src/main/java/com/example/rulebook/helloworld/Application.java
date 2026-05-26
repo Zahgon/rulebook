@@ -7,14 +7,8 @@ import org.springframework.context.ConfigurableApplicationContext;
 
 @SpringBootApplication
 public class Application {
-  public static void main(String[] args) {
 
-    ConfigurableApplicationContext context = new SpringApplicationBuilder()
-        .sources(Application.class)
-        .bannerMode(Banner.Mode.OFF)
-        .run(args);
-
-    HelloWorldOutputBean helloWorld = context.getBean(HelloWorldOutputBean.class);
-    helloWorld.printResult();
-  }
+    public static void main(String[] args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

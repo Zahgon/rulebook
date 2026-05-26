@@ -12,52 +12,44 @@ import org.springframework.beans.factory.FactoryBean;
 @Deprecated
 public class RuleBookFactoryBean implements FactoryBean<RuleBook> {
 
-  private Class<? extends RuleBook> _ruleBookType;
-  private String _package;
+    private Class<? extends RuleBook> _ruleBookType;
 
-  /**
-   * @deprecated as of release v0.7; RuleBookRunner should be used instead.
-   */
-  @Deprecated
-  public RuleBookFactoryBean(Class<? extends RuleBook> ruleBookType, String pkg) {
-    _ruleBookType = ruleBookType;
-    _package = pkg;
-  }
+    private String _package;
 
-  public RuleBookFactoryBean(Class<? extends RuleBook> ruleBookType) {
-    this(ruleBookType,null);
-  }
-
-  /**
-   * @deprecated as of release v0.7; RuleBookRunner should be used instead.
-   * @param pkg the package to scan Rule POJO classes from
-   */
-  @Deprecated
-  public RuleBookFactoryBean(String pkg) {
-    this(null, pkg);
-  }
-
-  @Override
-  public RuleBook getObject() throws Exception {
-    if (_package != null) {
-      if (_ruleBookType != null) {
-        return new RuleBookRunner(_ruleBookType, _package);
-      }
-      return new RuleBookRunner(_package);
+    /**
+     * @deprecated as of release v0.7; RuleBookRunner should be used instead.
+     */
+    @Deprecated
+    public RuleBookFactoryBean(Class<? extends RuleBook> ruleBookType, String pkg) {
+        _ruleBookType = ruleBookType;
+        _package = pkg;
     }
-    if (_ruleBookType != null) {
-      return RuleBookBuilder.create(_ruleBookType).build();
+
+    public RuleBookFactoryBean(Class<? extends RuleBook> ruleBookType) {
+        this(ruleBookType, null);
     }
-    return new CoRRuleBook();
-  }
 
-  @Override
-  public Class<?> getObjectType() {
-    return _ruleBookType;
-  }
+    /**
+     * @deprecated as of release v0.7; RuleBookRunner should be used instead.
+     * @param pkg the package to scan Rule POJO classes from
+     */
+    @Deprecated
+    public RuleBookFactoryBean(String pkg) {
+        this(null, pkg);
+    }
 
-  @Override
-  public boolean isSingleton() {
-    return true;
-  }
+    @Override
+    public RuleBook getObject() throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Class<?> getObjectType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean isSingleton() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
